@@ -1,0 +1,88 @@
+{
+  "pluginAlias": "WiiM",
+  "pluginType": "platform",
+  "singular": true,
+  "strictValidation": false,
+  "headerDisplay": "Adds each WiiM to Apple Home as a TV-style tile. Pair each tile once with **Add Accessory**, using the code in the Homebridge log.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Plugin name in logs",
+        "type": "string",
+        "default": "WiiM"
+      },
+      "devices": {
+        "title": "Devices",
+        "type": "array",
+        "items": {
+          "title": "WiiM",
+          "type": "object",
+          "properties": {
+            "host": {
+              "title": "IP address",
+              "type": "string",
+              "placeholder": "192.168.1.50",
+              "description": "Reserve this address for the WiiM in your router so that it does not change.",
+              "required": true
+            },
+            "name": {
+              "title": "Name in Apple Home",
+              "type": "string",
+              "description": "Leave empty to use the name from the WiiM app."
+            },
+            "pollInterval": {
+              "title": "Status check interval (seconds)",
+              "type": "number",
+              "default": 5,
+              "minimum": 2,
+              "maximum": 300,
+              "description": "How soon changes made in the WiiM app or on the device show up in Home."
+            },
+            "volumeStep": {
+              "title": "Volume step",
+              "type": "integer",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 10,
+              "description": "Change per press of the iPhone volume buttons, out of 100."
+            },
+            "inputs": {
+              "title": "Rename or hide inputs",
+              "description": "Inputs not listed here are shown with their default names.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "input": {
+                    "title": "Input",
+                    "type": "string",
+                    "required": true,
+                    "oneOf": [
+                      { "title": "Streaming", "enum": ["wifi"] },
+                      { "title": "Bluetooth", "enum": ["bluetooth"] },
+                      { "title": "Line In", "enum": ["line-in"] },
+                      { "title": "Optical", "enum": ["optical"] },
+                      { "title": "HDMI", "enum": ["HDMI"] },
+                      { "title": "Phono", "enum": ["phono"] },
+                      { "title": "USB", "enum": ["udisk"] }
+                    ]
+                  },
+                  "name": {
+                    "title": "Name",
+                    "type": "string"
+                  },
+                  "hidden": {
+                    "title": "Hide in Apple Home",
+                    "type": "boolean",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
