@@ -1,0 +1,41 @@
+{
+  "name": "@austinly/homebridge-wiim",
+  "displayName": "WiiM",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Homebridge plugin that adds WiiM streamers to Apple Home as a TV-style tile with input switching.",
+  "license": "MIT",
+  "author": "Austin Ly",
+  "type": "module",
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "config.schema.json"
+  ],
+  "keywords": [
+    "homebridge-plugin",
+    "wiim",
+    "linkplay"
+  ],
+  "engines": {
+    "node": "^22.20.0 || ^24 || ^26",
+    "homebridge": "^2.0.0"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "prepack": "npm run check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "homebridge": "^2.6.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
+  }
+}
