@@ -1,0 +1,62 @@
+import type { PlatformConfig } from 'homebridge';
+
+export interface InputConfig {
+  /** API name of the input, e.g. `phono`. */
+  input: string;
+  name?: string;
+  hidden?: boolean;
+}
+
+export interface DeviceConfig {
+  host: string;
+  /** Falls back to the name set in the WiiM app. */
+  name?: string;
+  pollIntervalMs: number;
+  inputs: InputConfig[];
+}
+
+const DEFAULT_POLL_SECONDS = 5;
+const MIN_POLL_SECONDS = 2;
+
+/** Reads the hand-editable Homebridge config, skipping entries that can't work. */
+export function parseDevices(config: PlatformConfig, warn: (message: string) => void): DeviceConfig[] {
+  const devices: unknown = config.devices;
+  if (!Array.isArray(devices)) {
+    warn('No devices configured');
+    return [];
+  }
+  return devices.flatMap((entry: unknown, index) => {
+    const raw = record(entry);
+    const host = string(raw.host);
+    if (!host) {
+      warn(`Ignoring device ${index + 1}: "host" is missing`);
+      return [];
+    }
+    return {
+      host,
+      name: string(raw.name),
+      pollIntervalMs: 1_000 * Math.max(MIN_POLL_SECONDS, number(raw.pollInterval) ?? DEFAULT_POLL_SECONDS),
+      inputs: parseInputs(raw.inputs),
+    };
+  });
+}
+
+function parseInputs(value: unknown): InputConfig[] {
+  return (Array.isArray(value) ? value : []).flatMap((entry: unknown) => {
+    const raw = record(entry);
+    const input = string(raw.input);
+    return input ? { input, name: string(raw.name), hidden: raw.hidden === true } : [];
+  });
+}
+
+function record(value: unknown): Record<string, unknown> {
+  return typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : {};
+}
+
+function string(value: unknown): string | undefined {
+  return typeof value === 'string' && value.trim() ? value.trim() : undefined;
+}
+
+function number(value: unknown): number | undefined {
+  return typeof value === 'number' && Number.isFinite(value) ? value : undefined;
+}
