@@ -9,7 +9,8 @@ features, configuration and user-facing limits; this file covers what you need t
 - v0.2.0 is installed and in use. The owner confirmed it works from the Home app.
 - Checked on a real Ultra: input switching, status, discovery, and recovery from a simulated address change.
 - Covered only by tests against the fake device: volume, mute and play/pause.
-- No git remote and not on npm. `"private": true` is deliberate.
+- Public at [austinly/homebridge-wiim](https://github.com/austinly/homebridge-wiim). Not on npm; `"private": true` is
+  deliberate.
 
 ## Commands
 
@@ -108,9 +109,9 @@ don't print it whole.
 ## Git
 
 - Conventional Commits, one logical change each, with tests in the same commit. Every commit passes `npm run check`.
-- Don't push, add a remote or publish unless asked.
+- Don't push or publish to npm unless asked.
 - The author is set in this repo's git config to a GitHub noreply address. Keep it.
-- The repo may become public. Keep real IP addresses, device IDs, pairing codes, personal emails and home paths out of
+- The repo is public. Keep real IP addresses, device IDs, pairing codes, personal emails and home paths out of
   code, tests, docs and commit messages.
 
 Update this file when a change makes it wrong.
