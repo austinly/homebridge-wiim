@@ -12,11 +12,15 @@ export interface DeviceConfig {
   /** Falls back to the name set in the WiiM app. */
   name?: string;
   pollIntervalMs: number;
+  /** Volume change per button press, out of 100. */
+  volumeStep: number;
   inputs: InputConfig[];
 }
 
 const DEFAULT_POLL_SECONDS = 5;
 const MIN_POLL_SECONDS = 2;
+const DEFAULT_VOLUME_STEP = 2;
+const MAX_VOLUME_STEP = 10;
 
 /** Reads the hand-editable Homebridge config, skipping entries that can't work. */
 export function parseDevices(config: PlatformConfig, warn: (message: string) => void): DeviceConfig[] {
@@ -36,6 +40,7 @@ export function parseDevices(config: PlatformConfig, warn: (message: string) => 
       host,
       name: string(raw.name),
       pollIntervalMs: 1_000 * Math.max(MIN_POLL_SECONDS, number(raw.pollInterval) ?? DEFAULT_POLL_SECONDS),
+      volumeStep: Math.min(MAX_VOLUME_STEP, Math.max(1, Math.round(number(raw.volumeStep) ?? DEFAULT_VOLUME_STEP))),
       inputs: parseInputs(raw.inputs),
     };
   });

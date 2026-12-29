@@ -71,7 +71,7 @@ export class InputsFeature implements Feature {
 
   private activeIdentifier(): number {
     const { hap, poller, store } = this.context;
-    poller.refreshIfOlderThan(FRESH_MS);
+    void poller.refreshIfOlderThan(FRESH_MS);
     if (!store.current.online) {
       throw communicationError(hap);
     }

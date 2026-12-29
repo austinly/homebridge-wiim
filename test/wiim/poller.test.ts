@@ -60,10 +60,10 @@ describe('polling', () => {
   it('refreshes on demand only when the state is old', async () => {
     poller.start();
     await vi.advanceTimersByTimeAsync(500);
-    poller.refreshIfOlderThan(1_000);
+    void poller.refreshIfOlderThan(1_000);
     expect(getPlayerStatus).toHaveBeenCalledTimes(1);
     await vi.advanceTimersByTimeAsync(600);
-    poller.refreshIfOlderThan(1_000);
+    void poller.refreshIfOlderThan(1_000);
     expect(getPlayerStatus).toHaveBeenCalledTimes(2);
   });
 

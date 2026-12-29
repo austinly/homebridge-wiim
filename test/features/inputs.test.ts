@@ -7,6 +7,7 @@ const HDMI = 5;
 const PHONO = 6;
 
 let home: TestTv;
+const inputSources = () => home.tv.linkedServices.filter(({ UUID }) => UUID === hap.Service.InputSource.UUID);
 afterEach(() => home.close());
 
 const shown = () => home.tv.getCharacteristic(ActiveIdentifier).value;
@@ -14,7 +15,7 @@ const shown = () => home.tv.getCharacteristic(ActiveIdentifier).value;
 describe('input list', () => {
   it('offers every input the device has', async () => {
     home = await createTv();
-    const sources = home.tv.linkedServices.map((source) => [
+    const sources = inputSources().map((source) => [
       source.getCharacteristic(Identifier).value,
       source.getCharacteristic(ConfiguredName).value,
     ]);
@@ -37,7 +38,7 @@ describe('input list', () => {
       ],
     });
     const source = (id: number) =>
-      home.tv.linkedServices.find((service) => service.getCharacteristic(Identifier).value === id)!;
+      inputSources().find((service) => service.getCharacteristic(Identifier).value === id)!;
     expect(source(PHONO).getCharacteristic(ConfiguredName).value).toBe('Turntable');
     expect(source(PHONO).getCharacteristic(CurrentVisibilityState).value).toBe(CurrentVisibilityState.SHOWN);
     expect(source(7).getCharacteristic(CurrentVisibilityState).value).toBe(CurrentVisibilityState.HIDDEN);

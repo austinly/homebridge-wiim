@@ -59,11 +59,9 @@ export class Poller {
     return this.inFlight;
   }
 
-  /** Refreshes in the background unless the state was read within `maxAgeMs`. */
-  refreshIfOlderThan(maxAgeMs: number): void {
-    if (performance.now() - this.lastSuccess > maxAgeMs) {
-      void this.refresh();
-    }
+  /** Refreshes unless the state was read within `maxAgeMs`. Resolves to whether the state is that fresh. */
+  refreshIfOlderThan(maxAgeMs: number): Promise<boolean> {
+    return performance.now() - this.lastSuccess > maxAgeMs ? this.refresh() : Promise.resolve(true);
   }
 
   /** Checks frequently until the state satisfies `condition`. Resolves to false if it never does. */
