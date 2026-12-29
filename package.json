@@ -1,7 +1,7 @@
 {
   "name": "@austinly/homebridge-wiim",
   "displayName": "WiiM",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Homebridge plugin that adds WiiM streamers to Apple Home as a TV-style tile with input switching.",
   "license": "MIT",
