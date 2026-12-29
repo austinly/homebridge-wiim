@@ -3,6 +3,7 @@ import type { HAP, Logging, PlatformAccessory } from 'homebridge';
 import type { DeviceConfig } from '../config.js';
 import type { Feature, FeatureContext } from '../features/feature.js';
 import { InputsFeature } from '../features/inputs.js';
+import { PowerFeature } from '../features/power.js';
 import type { DeviceInfo, WiimClient } from '../wiim/client.js';
 import type { WiimInput } from '../wiim/inputs.js';
 import type { Poller } from '../wiim/poller.js';
@@ -40,7 +41,7 @@ export function setUpTvAccessory({ info, ...options }: TvAccessoryOptions): void
   tv.setPrimaryService(true);
 
   const context: FeatureContext = { ...options, tv };
-  const features: Feature[] = [new InputsFeature(context)];
+  const features: Feature[] = [new PowerFeature(context), new InputsFeature(context)];
 
   for (const feature of features.filter((candidate) => candidate.isSupported())) {
     feature.attach();
