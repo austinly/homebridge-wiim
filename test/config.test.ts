@@ -19,8 +19,15 @@ it('limits the volume step, so one press cannot be a shock', () => {
   expect(parse([{ host: 'a', volumeStep: 0 }])[0]?.volumeStep).toBe(1);
 });
 
-it.each([undefined, 'nonsense', [{}], [null]])('warns instead of crashing on %j', (devices) => {
+it.each([undefined, 'nonsense', [], [{}], [null]])('searches for a device when none is described: %j', (devices) => {
+  expect(parse(devices)).toEqual([expect.objectContaining({ host: undefined, inputs: [] })]);
+});
+
+it.each([
+  [[{ host: 'a' }, { host: 'a' }]],
+  [[{}, { name: 'Other' }]],
+])('ignores entries that cannot be told apart: %j', (devices) => {
   const warn = vi.fn();
-  expect(parse(devices, warn)).toEqual([]);
+  expect(parse(devices, warn)).toHaveLength(1);
   expect(warn).toHaveBeenCalledOnce();
 });

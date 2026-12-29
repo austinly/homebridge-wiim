@@ -6,6 +6,7 @@ phono is the one input the Ultra does not switch to by itself.
 
 - Pick any input from the tile, a scene, an automation or Siri
 - Volume, mute and play/pause from the iPhone's Control Center remote
+- Finds the WiiM by itself, and finds it again if its IP address changes
 - Local only: no account, no cloud
 - No runtime dependencies
 
@@ -25,7 +26,13 @@ npm install -g ./austinly-homebridge-wiim-*.tgz
 
 ## Configure
 
-Use the plugin's settings in the Homebridge UI, or edit the config directly:
+With one WiiM, this is enough:
+
+```json
+{ "platform": "WiiM" }
+```
+
+For more than one, or to change the defaults, use the plugin's settings in the Homebridge UI or edit the config:
 
 ```json
 {
@@ -44,16 +51,24 @@ Use the plugin's settings in the Homebridge UI, or edit the config directly:
 
 | Device option | Default | |
 |---|---|---|
-| `host` | required | Reserve this address in your router so that it does not change |
+| `host` | found automatically | IP address. Required for each device if you have several |
 | `name` | name in the WiiM app | |
 | `pollInterval` | `5` | Seconds between status checks, at least 2 |
 | `volumeStep` | `2` | Change per volume button press, 1 to 10 |
 | `inputs` | `[]` | Renames or hides `wifi`, `bluetooth`, `line-in`, `optical`, `HDMI`, `phono` or `udisk` |
 
+After the first connection, the plugin remembers each WiiM by its ID. If one stops responding, it searches the
+local network for that ID and carries on at the new address, so no router reservation is needed. The search does
+not cross VLANs or networks that block multicast; there, set `host` and reserve the address.
+
+If you replace a WiiM with another one at the same address, delete `homebridge-wiim-addresses.json` from the
+Homebridge storage folder and restart Homebridge.
+
 Rename and hide inputs here rather than in the Home app, where changes are lost when Homebridge restarts.
 
 Then restart Homebridge and pair the tile: in the Home app choose **Add Accessory**, then **More options**,
-and enter the code from the Homebridge log. HomeKit requires TVs to be paired separately from the bridge.
+and enter the code from the Homebridge log. Like most TV plugins, this one publishes the TV as a separate
+accessory rather than through the bridge. The "WiiM" bridge itself is empty and does not need pairing.
 
 ## Switch to vinyl with one tap
 
@@ -85,7 +100,7 @@ the same WiiM under the same HomeKit ID.
 
 | Path | Role |
 |---|---|
-| `src/wiim/` | API client, input mapping, state and polling. Knows nothing about HomeKit |
+| `src/wiim/` | API client, discovery, input mapping, state and polling. Knows nothing about HomeKit |
 | `src/features/` | One file per HomeKit capability. Each reads from the state store and writes through the client |
 | `src/accessories/` | Assembles features into an accessory |
 

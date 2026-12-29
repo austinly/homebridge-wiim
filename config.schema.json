@@ -3,7 +3,7 @@
   "pluginType": "platform",
   "singular": true,
   "strictValidation": false,
-  "headerDisplay": "Adds each WiiM to Apple Home as a TV-style tile. Pair each tile once with **Add Accessory**, using the code in the Homebridge log.",
+  "headerDisplay": "Adds each WiiM to Apple Home as a TV-style tile. Pair each tile once with **Add Accessory**, using the code in the Homebridge log. With one WiiM, no settings are needed.",
   "schema": {
     "type": "object",
     "properties": {
@@ -23,8 +23,7 @@
               "title": "IP address",
               "type": "string",
               "placeholder": "192.168.1.50",
-              "description": "Reserve this address for the WiiM in your router so that it does not change.",
-              "required": true
+              "description": "Leave empty to find it automatically if you have one WiiM. If the address changes later, the plugin finds the WiiM again by its ID."
             },
             "name": {
               "title": "Name in Apple Home",

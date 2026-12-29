@@ -8,7 +8,8 @@ export interface InputConfig {
 }
 
 export interface DeviceConfig {
-  host: string;
+  /** Found by searching the network if undefined. */
+  host?: string;
   /** Falls back to the name set in the WiiM app. */
   name?: string;
   pollIntervalMs: number;
@@ -22,20 +23,22 @@ const MIN_POLL_SECONDS = 2;
 const DEFAULT_VOLUME_STEP = 2;
 const MAX_VOLUME_STEP = 10;
 
-/** Reads the hand-editable Homebridge config, skipping entries that can't work. */
+/**
+ * Reads the hand-editable Homebridge config, skipping entries that can't work. With no devices listed,
+ * returns one entry without a host, so that the only WiiM on the network works without any setup.
+ */
 export function parseDevices(config: PlatformConfig, warn: (message: string) => void): DeviceConfig[] {
-  const devices: unknown = config.devices;
-  if (!Array.isArray(devices)) {
-    warn('No devices configured');
-    return [];
-  }
-  return devices.flatMap((entry: unknown, index) => {
+  const listed: unknown = config.devices;
+  const entries: unknown[] = Array.isArray(listed) && listed.length > 0 ? listed : [{}];
+  const hosts = new Set<string | undefined>();
+  return entries.flatMap((entry) => {
     const raw = record(entry);
     const host = string(raw.host);
-    if (!host) {
-      warn(`Ignoring device ${index + 1}: "host" is missing`);
+    if (hosts.has(host)) {
+      warn(host ? `Ignoring a second device with address ${host}` : 'Only one device can be listed without an address');
       return [];
     }
+    hosts.add(host);
     return {
       host,
       name: string(raw.name),
