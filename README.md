@@ -80,7 +80,8 @@ npm run build && npx homebridge -D -U .homebridge-dev -P .
 ```
 
 The last line runs a separate Homebridge with its own pairing. Give it a `.homebridge-dev/config.json` with a
-bridge username and port that differ from your real one.
+bridge username and port that differ from your real one, and disable the plugin there first: both would publish
+the same WiiM under the same HomeKit ID.
 
 | Path | Role |
 |---|---|
