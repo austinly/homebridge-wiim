@@ -23,7 +23,7 @@ export interface WiimClientOptions {
   timeoutMs?: number;
 }
 
-const DEFAULT_TIMEOUT_MS = 5_000;
+const DEFAULT_TIMEOUT_MS = 3_000;
 
 /**
  * Client for the local WiiM/LinkPlay HTTPS API. Knows nothing about HomeKit.
