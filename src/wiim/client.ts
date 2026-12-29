@@ -41,7 +41,8 @@ export class WiimClient {
   private readonly timeoutMs: number;
 
   constructor(
-    private readonly host: string,
+    /** May be changed if the device moves; applies from the next request. */
+    public host: string,
     options: WiimClientOptions = {},
   ) {
     this.port = options.port ?? 443;
